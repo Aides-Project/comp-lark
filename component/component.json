@@ -27,5 +27,59 @@
       "name": "Lark",
       "entry": "connector/lark.json"
     }
+  ],
+  "skills": [
+    {
+      "id": "lark",
+      "name": "Follow up on meeting minutes",
+      "description": "Learn how to find meeting minutes and add follow-ups in Feishu or Lark. The Skill cannot read documents or change records.",
+      "entry": "skills/lark/SKILL.md",
+      "aliases": [
+        "Feishu follow-up guide",
+        "Lark follow-up guide",
+        "飞书纪要跟进",
+        "Lark 纪要跟进"
+      ],
+      "examples": [
+        "Find this week’s minutes and add the two actions I choose to our follow-up table.",
+        "查本周纪要，把我勾选的两项行动写到本租户跟进表。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "feishu",
+      "name": "Feishu workspace",
+      "entry": "views/feishu.json",
+      "requires": [
+        "connector:feishu"
+      ]
+    },
+    {
+      "id": "lark",
+      "name": "Lark workspace",
+      "entry": "views/lark.json",
+      "requires": [
+        "connector:lark"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "feishu",
+      "name": "Feishu follow-ups",
+      "entry": "widgets/feishu.json",
+      "requires": [
+        "connector:feishu"
+      ]
+    },
+    {
+      "id": "lark",
+      "name": "Lark follow-ups",
+      "entry": "widgets/lark.json",
+      "requires": [
+        "connector:lark"
+      ]
+    }
   ]
 }
