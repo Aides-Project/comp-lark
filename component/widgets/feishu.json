@@ -1,0 +1,81 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.feishu.name",
+  "accessibility": "@l10n:tile.feishu.access",
+  "target": "feishu",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string", "format": "resource", "minLength": 1, "maxLength": 265,
+        "title": "@l10n:tile.feishu.folder", "description": "@l10n:tile.feishu.folderHint"
+      },
+      "file": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.file", "description": "@l10n:tile.fileHint"
+      },
+      "table": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.table", "description": "@l10n:tile.tableHint"
+      },
+      "view": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.view", "description": "@l10n:tile.viewHint"
+      }
+    },
+    "required": ["resource", "file", "table", "view"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "records", "name": "@l10n:widget.feishu.name", "operation": "records",
+      "input": {
+        "resource": "$state.resource", "file": "$state.file",
+        "table": "$state.table", "view": "$state.view"
+      }
+    }
+  ],
+  "layout": [
+    { "type": "binding", "title": "@l10n:tile.feishu.connection" },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.tableName" },
+        {
+          "type": "text", "source": "records", "fields": ["tableName"],
+          "columns": { "tableName": { "label": "@l10n:tile.tableName" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.viewName" },
+        {
+          "type": "text", "source": "records", "fields": ["viewName"],
+          "columns": { "viewName": { "label": "@l10n:tile.viewName" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.checked" },
+        {
+          "type": "text", "source": "records", "fields": ["asOf"],
+          "columns": { "asOf": { "label": "@l10n:tile.checked", "format": "dateTime", "timeZone": "local" } }
+        }
+      ]
+    },
+    {
+      "type": "list", "source": "records", "fields": ["title", "id"],
+      "columns": {
+        "title": { "label": "@l10n:tile.title" },
+        "id": { "label": "@l10n:tile.id", "detail": true }
+      }
+    },
+    { "type": "text", "text": "@l10n:tile.more" }
+  ]
+}
