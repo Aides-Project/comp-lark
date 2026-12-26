@@ -1,16 +1,31 @@
 {
   "schemaVersion": 1,
   "id": "lark",
-  "name": "lark",
+  "name": "Lark",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Find documents and review records in Feishu and Lark.",
+  "minAidesVersion": "0.8.3",
+  "description": "Find Feishu and Lark documents, append paragraphs and update follow-up records in Base.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "Feishu",
+    "Lark",
+    "Base",
+    "Documents",
+    "飞书",
+    "多维表格",
+    "云文档",
+    "行动项"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "feishu",
+      "name": "Feishu",
+      "entry": "connector/feishu.json"
+    },
+    {
+      "id": "lark",
+      "name": "Lark",
+      "entry": "connector/lark.json"
     }
   ]
 }
