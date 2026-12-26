@@ -1,0 +1,290 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.feishu.name",
+  "accessibility": "@l10n:page.feishu.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "query": "",
+    "page": "1",
+    "file": "",
+    "block": "",
+    "table": "",
+    "view": "",
+    "field": ""
+  },
+  "actions": [
+    {
+      "id": "search",
+      "name": "@l10n:page.action.search",
+      "operation": "search",
+      "input": {
+        "resource": "$state.resource",
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "blocks",
+      "name": "@l10n:page.action.blocks",
+      "operation": "blocks",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "page": "$state.page",
+        "block": "$state.block"
+      }
+    },
+    {
+      "id": "tables",
+      "name": "@l10n:page.action.tables",
+      "operation": "tables",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "views",
+      "name": "@l10n:page.action.views",
+      "operation": "views",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "table": "$state.table",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "fields",
+      "name": "@l10n:page.action.fields",
+      "operation": "fields",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "table": "$state.table",
+        "view": "$state.view",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "records",
+      "name": "@l10n:page.action.records",
+      "operation": "records",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "table": "$state.table",
+        "view": "$state.view",
+        "field": "$state.field",
+        "query": "$state.query",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:page.feishu.account"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.feishu.folder",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.feishu.hint"
+        },
+        {
+          "type": "input",
+          "id": "resource",
+          "title": "@l10n:page.resource",
+          "required": true,
+          "action": "search"
+        },
+        {
+          "type": "input",
+          "id": "query",
+          "title": "@l10n:page.query",
+          "action": "search"
+        },
+        {
+          "type": "input",
+          "id": "page",
+          "title": "@l10n:page.page",
+          "action": "search"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:page.action.search",
+          "action": "search"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.search",
+      "action": "search",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "type",
+        "id",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "type": {
+          "label": "@l10n:page.column.type"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.blocks",
+      "action": "blocks",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "type",
+        "id",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.text",
+          "format": "lines"
+        },
+        "type": {
+          "label": "@l10n:page.column.type"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.tables",
+      "action": "tables",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.views",
+      "action": "views",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "type",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "type": {
+          "label": "@l10n:page.column.type"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.fields",
+      "action": "fields",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "type",
+        "editable",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "type": {
+          "label": "@l10n:page.column.type"
+        },
+        "editable": {
+          "label": "@l10n:page.column.editable"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.records",
+      "action": "records",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "value",
+        "editable",
+        "id",
+        "link"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "value": {
+          "label": "@l10n:page.column.value"
+        },
+        "editable": {
+          "label": "@l10n:page.column.editable"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        },
+        "link": {
+          "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:page.next",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.open"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.recover"
+        }
+      ]
+    }
+  ]
+}
