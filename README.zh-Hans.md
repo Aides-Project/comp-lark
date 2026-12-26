@@ -15,7 +15,7 @@
 
 ## 开始使用 {#getting-started}
 
-1. 先确认主机已获准连接目标区域。若缺少准入，请管理员核对[分区接入清单](docs/access.md)。当前本地构建尚未接入正式注册。
+1. 先确认主机已获准连接目标区域。若缺少准入，请管理员核对[分区接入清单](docs/access.md)。正式注册仍待审批。
 2. 在所属领域启用「飞书与 Lark」。中国大陆选「飞书」，国际版选「Lark」。使用自己的工作账号登录，先授权文件夹读取。
 3. 每行绑定一个获准文件夹。格式为 `feishu.租户标识.文件夹标识` 或 `lark.租户标识.文件夹标识`。使用账号的 tenant_key 和目录链接中 `/drive/folder/` 后的标识。租户标识可向管理员索取。请勿粘贴完整网址或访问令牌。
 4. 打开「飞书工作区」或「Lark 工作区」。填写目录引用，文件名留空，点按「查找文件」即可浏览。输入部分文件名可缩小范围。按需增加文档或表格读取权限，逐项启用写入权限。
@@ -39,7 +39,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本。保留四处[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)。当前公开版本早于服务分组。本地验证时将 AIDES_COMPONENT_CLI 指向已复核且支持服务分组的 cli/index.mts 绝对路径，配套使用相同版本的 SDK 与适用主机。按[英文开发步骤](README.md)执行检查并对照[分区接入清单](docs/access.md)。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查并对照[分区接入清单](docs/access.md)。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 仅在隔离测试目录与临时工作区安装已验证的 ZIP。分别启用两个区域，再共同启用并移除。将来获准发布前，需用已公开且获批的工具版本重新验证。
 

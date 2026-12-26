@@ -15,7 +15,7 @@ Find meeting notes in a Feishu or Lark folder and follow up in a Base. Choose th
 
 ## Getting started
 
-1. Check that your host has an approved connection for your region. If approval is missing, ask the workspace administrator to review the [regional setup](docs/access.md). This local build has no live registration.
+1. Check that your host has an approved connection for your region. If approval is missing, ask the workspace administrator to review the [regional setup](docs/access.md). Live registration is still pending.
 2. Enable Lark in your Area. Choose **Feishu** for mainland China or **Lark** for the international service. Sign in with your own work account. Start with folder access.
 3. Bind one approved folder per line. Enter `feishu.TENANT_KEY.FOLDER_TOKEN` or `lark.TENANT_KEY.FOLDER_TOKEN`. Use your account’s tenant key and the identifier after `/drive/folder/` in the folder link. Ask the tenant administrator for the key if needed. Never paste the whole URL or an access token.
 4. Open **Feishu workspace** or **Lark workspace**. Enter the folder reference, leave the name blank and select **Find files**. To narrow the results, enter part of a name. Add document or Base read access as needed. Enable each write separately.
@@ -39,7 +39,7 @@ Results are for native display. The Skill cannot see them, call the connector or
 
 ## Development
 
-Use Node.js 24.12 or later. Keep the four [workflow pins](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) unchanged. For local validation set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a reviewed service-groups checkout. The public pin predates service groups. Use the matching SDK and host. See the [review checklist](docs/access.md).
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. See the [review checklist](docs/access.md). Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
