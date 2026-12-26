@@ -217,8 +217,7 @@
       ],
       "columns": {
         "title": {
-          "label": "@l10n:page.column.text",
-          "format": "lines"
+          "label": "@l10n:page.column.text"
         },
         "type": {
           "label": "@l10n:page.column.type"
@@ -242,8 +241,7 @@
       ],
       "columns": {
         "title": {
-          "label": "@l10n:page.column.text",
-          "format": "lines"
+          "label": "@l10n:page.column.text"
         },
         "id": {
           "label": "@l10n:page.column.id"

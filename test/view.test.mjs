@@ -72,6 +72,8 @@ for (const region of ['feishu', 'lark']) {
       for (const [key, column] of Object.entries(result.columns)) {
         assert.ok(key in op.output.properties.items.items.properties)
         assert.match(column.label, /^@l10n:page\.column\./)
+        // The lines and path renderers add a direct pasteboard export button.
+        assert.ok(!['lines', 'path'].includes(column.format))
         assert.ok(!['options', 'before', 'version', 'schema', 'revision'].includes(key))
       }
       assert.equal(result.fields.includes('link'), ['search', 'blocks', 'records'].includes(id))
