@@ -10,9 +10,18 @@
     "page": "1",
     "file": "",
     "block": "",
+    "document": "",
+    "revision": "",
+    "version": "",
+    "text": "",
     "table": "",
     "view": "",
-    "field": ""
+    "field": "",
+    "fieldName": "",
+    "schema": "",
+    "value": "",
+    "record": "",
+    "before": ""
   },
   "actions": [
     {
@@ -34,6 +43,19 @@
         "file": "$state.file",
         "page": "$state.page",
         "block": "$state.block"
+      }
+    },
+    {
+      "id": "append",
+      "name": "@l10n:page.action.append",
+      "operation": "append",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "document": "$state.document",
+        "revision": "$state.revision",
+        "version": "$state.version",
+        "text": "$state.text"
       }
     },
     {
@@ -81,6 +103,39 @@
         "field": "$state.field",
         "query": "$state.query",
         "page": "$state.page"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:page.action.create",
+      "operation": "create",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "table": "$state.table",
+        "view": "$state.view",
+        "field": "$state.field",
+        "fieldName": "$state.fieldName",
+        "schema": "$state.schema",
+        "value": "$state.value"
+      }
+    },
+    {
+      "id": "update",
+      "name": "@l10n:page.action.update",
+      "operation": "update",
+      "input": {
+        "resource": "$state.resource",
+        "file": "$state.file",
+        "table": "$state.table",
+        "view": "$state.view",
+        "field": "$state.field",
+        "fieldName": "$state.fieldName",
+        "schema": "$state.schema",
+        "value": "$state.value",
+        "record": "$state.record",
+        "version": "$state.version",
+        "before": "$state.before"
       }
     }
   ],
@@ -173,6 +228,25 @@
         },
         "link": {
           "label": "@l10n:page.column.link"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.append",
+      "action": "append",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.text",
+          "format": "lines"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
         }
       }
     },
@@ -273,12 +347,64 @@
       }
     },
     {
+      "type": "result",
+      "title": "@l10n:page.result.create",
+      "action": "create",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "value",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "value": {
+          "label": "@l10n:page.column.value"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "title": "@l10n:page.result.update",
+      "action": "update",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "value",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.title"
+        },
+        "value": {
+          "label": "@l10n:page.column.value"
+        },
+        "id": {
+          "label": "@l10n:page.column.id"
+        }
+      }
+    },
+    {
       "type": "group",
       "title": "@l10n:page.next",
       "children": [
         {
           "type": "text",
           "text": "@l10n:page.open"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.review"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.unknown"
         },
         {
           "type": "text",

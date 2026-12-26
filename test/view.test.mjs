@@ -50,7 +50,7 @@ for (const region of ['feishu', 'lark']) {
   })
 
   test(region + ' projects only the declared inputs and visible result fields', () => {
-    assert.deepEqual(view.actions.map(a => a.id), operations.filter(op => reads.includes(op.id)).map(op => op.id))
+    assert.deepEqual(view.actions.map(a => a.id), operations.map(op => op.id))
     assert.deepEqual(results.map(n => n.action), view.actions.map(a => a.id))
     const keys = new Set()
     for (const { id, operation, input, name } of view.actions) {
@@ -93,5 +93,40 @@ for (const region of ['feishu', 'lark']) {
       }
     }
     assert.deepEqual(new Set(Object.keys(view.state)), keys)
+  })
+
+  test(region + ' requires a fresh selection and shows each edit receipt separately', () => {
+    const cell = ['resource', 'file', 'table', 'view', 'field', 'fieldName', 'schema', 'value']
+    const required = {
+      append: ['resource', 'file', 'document', 'revision', 'version', 'text'],
+      create: cell,
+      update: [...cell, 'record', 'version', 'before']
+    }
+    for (const [id, fields] of Object.entries(required)) {
+      assert.deepEqual(Object.keys(action(id).input), fields)
+      const selected = accepted.find(f => f.operation === id && f.output.verified)
+      const draft = { ...view.state, ...selected.input, query: 'private', link: 'untrusted', page: '17' }
+      assert.deepEqual(parameters(action(id), draft), selected.input)
+      for (const field of fields) {
+        const missing = { ...draft }
+        delete missing[field]
+        assert.throws(() => parameters(action(id), missing), { code: 'ERR_ASSERTION' })
+      }
+      const receipt = selected.output.items[0]
+      assert.equal(selected.output.id, receipt.id)
+      const result = results.find(n => n.action === id)
+      if (id === 'append') {
+        assert.equal(receipt.title, draft.text)
+        assert.notEqual(selected.output.revision, draft.revision)
+      } else {
+        assert.ok(result.fields.includes('value'))
+        assert.equal(receipt.value, draft.value)
+        if (id === 'update') assert.equal(receipt.id, draft.record)
+      }
+      assert.ok(controls.every(n => n.type === 'result' || n.action !== id))
+    }
+    assert.ok(controls.some(n => n.text === '@l10n:page.unknown'))
+    assert.ok(controls.some(n => n.text === '@l10n:page.review'))
+    assert.ok(controls.some(n => n.text === '@l10n:page.recover'))
   })
 }
