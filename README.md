@@ -55,6 +55,13 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 
 Install the verified ZIP only in a disposable test workspace using the isolated test catalog. Check each region alone and both together, then remove the installation. Before any authorized release, validate again with a published, approved tools revision.
 
+To check a disposable debug host, set AIDES_DEBUG_SERVER to the absolute path of a compatible debug AidesServer and run both commands below. The checks use separate temporary workspaces and synthetic folder references. They expect both regional registrations to be unavailable and never open a login flow.
+
+~~~sh
+node test/isolated.mjs dist/lark-1.0.0.zip
+node test/isolated.mjs dist/lark-1.0.0.zip --international-first
+~~~
+
 ## Contributing
 
 Follow the [contribution guide](CONTRIBUTING.md). Use synthetic records. Test matching names in both regions, incorrect links, revoked access, changed revisions, renamed fields and missing receipts. Check the [release notes](CHANGELOG.md) and translated guide together.
