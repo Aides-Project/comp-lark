@@ -1,0 +1,49 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.lark.name",
+  "accessibility": "@l10n:tile.lark.access",
+  "target": "lark",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string", "format": "resource", "minLength": 1, "maxLength": 265,
+        "title": "@l10n:tile.lark.folder", "description": "@l10n:tile.lark.folderHint"
+      },
+      "file": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.file", "description": "@l10n:tile.fileHint"
+      },
+      "table": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.table", "description": "@l10n:tile.tableHint"
+      },
+      "view": {
+        "type": "string", "minLength": 1, "maxLength": 128,
+        "title": "@l10n:tile.view", "description": "@l10n:tile.viewHint"
+      }
+    },
+    "required": ["resource", "file", "table", "view"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "records", "name": "@l10n:widget.lark.name", "operation": "records",
+      "input": {
+        "resource": "$state.resource", "file": "$state.file",
+        "table": "$state.table", "view": "$state.view"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "list", "source": "records", "fields": ["title", "id"],
+      "columns": {
+        "title": { "label": "@l10n:tile.title" },
+        "id": { "label": "@l10n:tile.id", "detail": true }
+      }
+    }
+  ]
+}
