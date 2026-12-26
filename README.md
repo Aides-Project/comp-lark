@@ -18,7 +18,8 @@ Find meeting notes in a Feishu or Lark folder and follow up in a Base. Choose th
 1. Check that your host has an approved connection for your region. If approval is missing, ask the workspace administrator to review the [regional setup](docs/access.md). This local build has no live registration.
 2. Enable Lark in your Area. Choose **Feishu** for mainland China or **Lark** for the international service. Sign in with your own work account. Start with folder access.
 3. Bind one approved folder per line. Enter `feishu.TENANT_KEY.FOLDER_TOKEN` or `lark.TENANT_KEY.FOLDER_TOKEN`. Use your account’s tenant key and the identifier after `/drive/folder/` in the folder link. Ask the tenant administrator for the key if needed. Never paste the whole URL or an access token.
-4. Open the matching workspace, choose the folder and run a search. Add document or Base read access as needed. Enable each write separately.
+4. Open **Feishu workspace** or **Lark workspace**. Enter the folder reference, leave the name blank and select **Find files**. To narrow the results, enter part of a name. Add document or Base read access as needed. Enable each write separately.
+5. To set up **Feishu follow-ups** or **Lark follow-ups**, choose a Base, table and saved follow-up view under that connection. Enter the folder reference, Base file ID, table ID (`tbl…`) and view ID (`vew…`) in the widget. Check the local refresh time. A record ID can stand in for a missing title. To see more, open the widget heading and select that view again. Only folder and Base read access are needed.
 
 ## Examples
 
