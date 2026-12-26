@@ -63,4 +63,50 @@ for (const region of ['feishu', 'lark']) {
       assert.equal(output.source, region)
     }
   })
+
+  test(region + ' keeps table, view and local check time distinct from the empty and error states', () => {
+    const [binding] = nodes.filter(n => n.type === 'binding')
+    assert.deepEqual(binding, { type: 'binding', title: '@l10n:tile.' + region + '.connection' })
+    assert.equal(widget.emptyState, '@l10n:tile.empty')
+    assert.equal(widget.errorState, '@l10n:tile.error')
+    assert.equal(widget.layout.at(-1).text, '@l10n:tile.more')
+    const headers = nodes.filter(n => n.type === 'text' && n.source)
+    assert.deepEqual(headers.map(n => n.fields), [['tableName'], ['viewName'], ['asOf']])
+    for (const { fields: [key], columns } of headers) {
+      assert.ok(records.output.properties[key])
+      assert.ok(nodes.some(n => n.text === columns[key].label))
+      assert.match(columns[key].label, /^@l10n:tile\./)
+    }
+    assert.deepEqual(headers[2].columns.asOf, {
+      label: '@l10n:tile.checked', format: 'dateTime', timeZone: 'local'
+    })
+    // The native dashboard shows incomplete, disconnected and throttled states
+    // from status and suppresses the normal empty message while a warning is active.
+    assert.deepEqual(accepted.map(s => s.output.status).sort(), ['empty', 'offline', 'ok', 'partial', 'rateLimited'])
+    for (const { output } of accepted) {
+      assert.ok(Number.isFinite(Date.parse(output.asOf)))
+      if (output.status === 'partial') assert.ok(output.next && output.items.length)
+      if (['empty', 'offline', 'rateLimited'].includes(output.status)) assert.equal(output.items.length, 0)
+      if (output.status === 'rateLimited') assert.ok(output.retryAfter > 0)
+      if (['ok', 'partial', 'empty'].includes(output.status)) assert.ok(output.tableName && output.viewName)
+    }
+  })
+
+  test(region + ' identifies same-title records without displaying links or editable values', () => {
+    const lists = nodes.filter(n => n.type === 'list')
+    assert.equal(lists.length, 1)
+    const [list] = lists
+    assert.equal(list.source, 'records')
+    assert.deepEqual(list.fields, ['title', 'id'])
+    assert.deepEqual(list.columns, {
+      title: { label: '@l10n:tile.title' },
+      id: { label: '@l10n:tile.id', detail: true }
+    })
+    const sample = accepted.find(f => f.output.status === 'ok').output.items[0]
+    assert.deepEqual(Object.keys(sample).sort(), ['id', 'link', 'title'])
+    const input = ['recA', 'recB'].map(id => ({ ...sample, id, title: '跟进 · Review', value: 'private' }))
+    const visible = input.map(row => list.fields.map(key => row[key]))
+    assert.deepEqual(visible, [['跟进 · Review', 'recA'], ['跟进 · Review', 'recB']])
+    assert.ok(nodes.filter(n => n.source).every(n => ['list', 'text'].includes(n.type)))
+  })
 }

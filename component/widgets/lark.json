@@ -38,12 +38,44 @@
     }
   ],
   "layout": [
+    { "type": "binding", "title": "@l10n:tile.lark.connection" },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.tableName" },
+        {
+          "type": "text", "source": "records", "fields": ["tableName"],
+          "columns": { "tableName": { "label": "@l10n:tile.tableName" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.viewName" },
+        {
+          "type": "text", "source": "records", "fields": ["viewName"],
+          "columns": { "viewName": { "label": "@l10n:tile.viewName" } }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        { "type": "text", "text": "@l10n:tile.checked" },
+        {
+          "type": "text", "source": "records", "fields": ["asOf"],
+          "columns": { "asOf": { "label": "@l10n:tile.checked", "format": "dateTime", "timeZone": "local" } }
+        }
+      ]
+    },
     {
       "type": "list", "source": "records", "fields": ["title", "id"],
       "columns": {
         "title": { "label": "@l10n:tile.title" },
         "id": { "label": "@l10n:tile.id", "detail": true }
       }
-    }
+    },
+    { "type": "text", "text": "@l10n:tile.more" }
   ]
 }
