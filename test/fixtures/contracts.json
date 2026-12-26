@@ -1,0 +1,4672 @@
+[
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.feishu.cn/docx/doc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.feishu.cn/docx/doc"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.feishu.cn/docx/doc"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "search",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.feishu.cn/docx/doc"
+        }
+      ],
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "blocks",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "append",
+    "input": {
+      "resource": "feishu.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "feishu.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.feishu.cn/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true,
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "tables",
+    "input": {
+      "resource": "feishu.company.folderA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "views",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "fields",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA"
+        }
+      ],
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "empty",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "feishu.company.folderA",
+      "source": "feishu",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA"
+        }
+      ],
+      "tableName": "Week",
+      "viewName": "To review",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "records",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": ""
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": ""
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "create",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": "Draft"
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.feishu.cn/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": "Draft"
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "feishu.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "feishu",
+    "operation": "update",
+    "input": {
+      "resource": "feishu.company.folderA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.larksuite.com/docx/doc"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.larksuite.com/docx/doc"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.larksuite.com/docx/doc"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "search",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "query": "Week",
+      "page": "1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "doc",
+          "title": "Weekly",
+          "type": "docx",
+          "link": "https://org.larksuite.com/docx/doc"
+        }
+      ],
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T11:30:00Z",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "blocks",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "page": "1",
+      "block": "p1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "feishu",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "append",
+    "input": {
+      "resource": "lark.tenant.folder",
+      "file": "doc",
+      "document": "Weekly",
+      "revision": "7",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "text": "Follow up"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "resource": "lark.tenant.folder",
+      "source": "lark",
+      "asOf": "2026-12-26T11:30:00Z",
+      "items": [
+        {
+          "id": "p1",
+          "title": "Follow up",
+          "type": "paragraph",
+          "link": "https://org.larksuite.com/docx/doc#p1"
+        }
+      ],
+      "document": "Weekly",
+      "revision": "8",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "id": "p1",
+      "verified": true,
+      "token": "invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "tblA",
+          "title": "Week"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "",
+      "file": "baseA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "tables",
+    "input": {
+      "resource": "lark.company.folderA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ],
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "vewA",
+          "title": "To review",
+          "type": "grid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "views",
+    "input": {
+      "resource": "lark.company.folderA",
+      "table": "tblA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "fldA",
+          "title": "Task",
+          "type": "1",
+          "editable": true,
+          "options": ""
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "fields",
+    "input": {
+      "resource": "lark.company.folderA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "partial",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA"
+        }
+      ],
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "empty",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [],
+      "tableName": "Week",
+      "viewName": "To review"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "status": "offline"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "asOf": "2026-12-26T12:30:00Z",
+      "resource": "lark.company.folderA",
+      "source": "lark",
+      "items": [],
+      "retryAfter": 30,
+      "status": "rateLimited"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA"
+        }
+      ],
+      "tableName": "Week",
+      "viewName": "To review",
+      "next": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Draft",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Draft",
+          "editable": true,
+          "before": "Draft",
+          "version": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "tableName": "Week",
+      "viewName": "To review",
+      "field": "fldA",
+      "fieldName": "Task"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "records",
+    "input": {
+      "resource": "lark.company.folderA",
+      "table": "tblA",
+      "view": "vewA"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": ""
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": ""
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "create",
+    "input": {
+      "resource": "lark.company.folderA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": "Draft"
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "feishu",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Publish",
+          "link": "https://org.larksuite.com/base/baseA?table=tblA&view=vewA&record=recA",
+          "value": "Publish",
+          "before": "Draft"
+        }
+      ],
+      "id": "recA",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "source": "lark",
+      "resource": "lark.company.folderA",
+      "asOf": "2026-12-26T12:30:00Z",
+      "items": [
+        {
+          "id": "recA",
+          "title": "Review"
+        }
+      ],
+      "token": "forbidden"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft",
+      "url": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "",
+      "file": "baseA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "lark",
+    "operation": "update",
+    "input": {
+      "resource": "lark.company.folderA",
+      "table": "tblA",
+      "view": "vewA",
+      "field": "fldA",
+      "fieldName": "Task",
+      "schema": "1111111111111111111111111111111111111111111111111111111111111111",
+      "value": "Publish",
+      "record": "recA",
+      "version": "2222222222222222222222222222222222222222222222222222222222222222",
+      "before": "Draft"
+    },
+    "caller": "view",
+    "expect": "deny"
+  }
+]

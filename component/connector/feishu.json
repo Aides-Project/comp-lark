@@ -1,0 +1,1506 @@
+{
+  "connections": [
+    {
+      "id": "feishu",
+      "origin": "https://open.feishu.cn"
+    }
+  ],
+  "resources": [
+    {
+      "id": "folder",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Find Feishu documents and Bases",
+      "aliases": [
+        "检索飞书文档与多维表格"
+      ],
+      "description": "Filter direct document and Base names in one approved folder. Open the next page to check more matches.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "docx",
+                    "bitable"
+                  ]
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "blocks",
+      "name": "Read Feishu document blocks",
+      "aliases": [
+        "阅读飞书文档块"
+      ],
+      "description": "Read the latest document revision by page or locate one block by ID. Mentions and embedded content stay in Feishu.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "block": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "resource",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "paragraph",
+                    "heading",
+                    "other"
+                  ]
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "append",
+      "name": "Append one paragraph to a Feishu document",
+      "aliases": [
+        "向飞书文档追加一段文字"
+      ],
+      "description": "Review the selected folder, document, revision and paragraph. Collaborators may see the change or receive notifications. Check the document before retrying an uncertain result.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "document": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "document",
+          "revision",
+          "version",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 16384
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "paragraph",
+                    "heading",
+                    "other"
+                  ]
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "type",
+                "link"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "document": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "tables",
+      "name": "List Feishu Base tables",
+      "aliases": [
+        "查看飞书多维表格的数据表"
+      ],
+      "description": "Browse tables in one Base in this authorized folder.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "views",
+      "name": "Choose a Feishu Base view",
+      "aliases": [
+        "选择飞书多维表格视图"
+      ],
+      "description": "List views of the selected table.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "table"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "fields",
+      "name": "Inspect Feishu fields",
+      "aliases": [
+        "查看飞书字段"
+      ],
+      "description": "Check visible fields, types and option IDs before editing.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "table",
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "type": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "options": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 8192
+                },
+                "editable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "tableName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "viewName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "records",
+      "name": "Browse Feishu follow-ups",
+      "aliases": [
+        "查看飞书待跟进记录"
+      ],
+      "description": "Choose a view, then filter this page by title or a selected value.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 2
+          },
+          "field": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "table",
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "tableName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "viewName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fieldName": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Add a Feishu record",
+      "aliases": [
+        "新增飞书记录"
+      ],
+      "description": "Review one cell for Base collaborators. Notifications and automation may run. Concurrent changes are possible. If delivery is uncertain, check the selected view before another approval.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fieldName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "table",
+          "view",
+          "field",
+          "fieldName",
+          "schema",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    },
+    {
+      "id": "update",
+      "name": "Change one Feishu cell",
+      "aliases": [
+        "修改一个飞书单元格"
+      ],
+      "description": "Review one cell for Base collaborators. Notifications and automation may run. Concurrent changes are possible. If delivery is uncertain, check the selected view before another approval.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "view": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "fieldName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "schema": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "record": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "before": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "resource",
+          "file",
+          "table",
+          "view",
+          "field",
+          "fieldName",
+          "schema",
+          "value",
+          "record",
+          "version",
+          "before"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 265,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "feishu"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "next": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "link": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "id",
+                "title"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "items",
+          "asOf"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "feishu",
+      "resources": [
+        "folder"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "feishu"
+        }
+      }
+    }
+  ]
+}
