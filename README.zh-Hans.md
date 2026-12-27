@@ -11,7 +11,7 @@
 - 按标题检索指定文件夹直属的文档和多维表格。检索只筛当前页，判断文件是否存在前请继续翻页。不会展开快捷方式、子目录或嵌入内容。
 - 阅读文档块，或按块标识定位。核对文档标题与当前修订后，追加一段自己填写的文字。
 - 选定多维表格、数据表、视图和字段，在当前页按标题或值筛选。每次新增一条记录或修改一个单元格。未返回的单元格、公式、附件和富文本受保护。
-- 在对应区域的小组件查看已保存的跟进视图，最多显示六条记录。跟进条件由所选视图决定。
+- 在对应区域的小组件查看已保存的跟进视图，最多显示六条记录。跟进条件由所选视图决定。在「编辑小组件」中可分别预览两个区域的虚构记录。默认为中号，最多显示三条。小号显示一条，大号最多六条。预览不会打开文件夹或读取多维表格。
 
 ## 开始使用 {#getting-started}
 
@@ -39,7 +39,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查并对照[分区接入清单](docs/access.md)。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。本开发版需使用支持 connectors/ 与 widgetPresentation v1 的工具，将 AIDES_COMPONENT_CLI 设为其中 cli/index.mts 的绝对路径。[CI 固定版本](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)尚未支持上述改动，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查并对照[分区接入清单](docs/access.md)。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和展示能力 widgetPresentation v1。
 
 仅在隔离测试目录与临时工作区安装已验证的 ZIP。分别启用两个区域，再共同启用并移除。将来获准发布前，需用已公开且获批的工具版本重新验证。
 

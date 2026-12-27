@@ -1,5 +1,22 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:widget.feishu.sample.agenda.title", "value": "@l10n:widget.feishu.sample.agenda.id"},
+        {"title": "@l10n:widget.feishu.sample.minutes.title", "value": "@l10n:widget.feishu.sample.minutes.id"},
+        {"title": "@l10n:widget.feishu.sample.owners.title", "value": "@l10n:widget.feishu.sample.owners.id"},
+        {"title": "@l10n:widget.feishu.sample.review.title", "value": "@l10n:widget.feishu.sample.review.id"}
+      ]
+    }
+  },
   "title": "@l10n:widget.feishu.name",
   "accessibility": "@l10n:tile.feishu.access",
   "target": "feishu",

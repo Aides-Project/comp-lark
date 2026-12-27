@@ -14,6 +14,27 @@ for (const region of ['feishu', 'lark']) {
   const accepted = samples.filter(f => f.operation === 'records' && f.expect === 'accept' && f.output)
   const nodes = controls(widget.layout)
 
+  test(region + ' previews static follow-up titles and record IDs in three sizes', () => {
+    assert.equal(widget.size, 'medium')
+    const { version, variants, sample } = widget.widgetPresentation
+    assert.equal(version, 1)
+    assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+    assert.ok(sample.rows.length > variants.medium.maxRows && sample.rows.length <= variants.large.maxRows)
+    for (const language of ['en', 'zh-Hans']) {
+      const labels = read('locales/' + language + '.json')
+      const ids = new Set()
+      for (const row of sample.rows) {
+        assert.deepEqual(Object.keys(row).sort(), ['title', 'value'])
+        for (const ref of Object.values(row)) assert.ok(ref.startsWith('@l10n:widget.' + region + '.sample.'))
+        assert.match(labels[row.title.slice(6)], language === 'en' ? /[a-z]/i : /\p{Script=Han}/u)
+        const id = labels[row.value.slice(6)]
+        assert.match(id, /^rec[A-Za-z0-9]+$/)
+        ids.add(id)
+      }
+      assert.equal(ids.size, sample.rows.length)
+    }
+  })
+
   test(region + ' opens only its own workspace and reads only its own records', () => {
     assert.equal(widget.presentationVersion, 4)
     assert.equal(widget.target, region)

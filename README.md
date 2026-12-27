@@ -11,7 +11,7 @@ Find meeting notes in a Feishu or Lark folder and follow up in a Base. Choose th
 - Search direct document and Base titles in one selected folder. Search covers the current page. Check additional pages before deciding a file is missing. Shortcuts, subfolders and embedded content stay outside the search.
 - Read document blocks or locate a block by ID. Review the current title and revision to append one paragraph of your own text.
 - Choose a Base, table, view and field. Filter a page by title or value. Add a record or update one cell at a time. Missing cells, formulas, attachments and rich text stay protected.
-- Show up to six records from a saved follow-up view in its regional widget. The view determines which records count as follow-ups.
+- Show up to six records from a saved follow-up view in its regional widget. The view determines which records count as follow-ups. In **Edit widgets**, preview either region with fictional records. Small shows one record, medium (the default) up to three and large up to six. Previewing never opens a folder or reads your Base.
 
 ## Getting started
 
@@ -39,7 +39,7 @@ Results are for native display. The Skill cannot see them, call the connector or
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. See the [review checklist](docs/access.md). Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For this unreleased source, set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a tools checkout supporting connectors/ and widgetPresentation v1. The [pinned CI revision](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates these changes. Use the CLI and SDK together from the compatible checkout. See the [review checklist](docs/access.md). Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 plus the widgetPresentation v1 display capability under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

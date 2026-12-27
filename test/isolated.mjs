@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'lark')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -83,6 +83,15 @@ try {
   await change('join', membership)
   const [installed] = (await catalog()).installations
   assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
+  for (const { id, entry } of manifest.widgets) {
+    const { size, widgetPresentation } = JSON.parse(readFileSync(new URL('../component/' + entry, import.meta.url)))
+    assert.deepEqual(installed.widgetTemplates[id], { size, widgetPresentation })
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of Object.values(row)) {
+        for (const language of installed.languages) assert.ok(installed.locales[language][ref.slice(6)])
+      }
+    }
+  }
   for (const lang of installed.languages) {
     const names = JSON.parse(readFileSync(new URL('../component/locales/' + lang + '.json', import.meta.url)))
     for (const group of ['connectors', 'views', 'widgets', 'skills']) {
@@ -114,7 +123,9 @@ try {
     const scope = { area, binding: id, version, presentationVersion: 4 }
     const { page } = await api('page', scope)
     const path = '../component/' + kind + 's/' + entry + '.json'
-    assert.deepEqual(page, JSON.parse(readFileSync(new URL(path, import.meta.url))))
+    const expected = JSON.parse(readFileSync(new URL(path, import.meta.url)))
+    if (kind === 'widget') delete expected.widgetPresentation
+    assert.deepEqual(page, expected)
     return scope
   }
   const withoutAccount = async (scope, operation, input, widget = false) => {

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Preview Feishu and Lark follow-ups in three sizes using fictional records, even before connecting an account.
+
+### Upgrade
+
+- Use Aides 0.8.6 or later on the host and client. The new connector paths and widget previews require no additional permissions.
+
 ## 1.0.0
 
 ### Added

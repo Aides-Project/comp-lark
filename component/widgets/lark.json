@@ -1,5 +1,22 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:widget.lark.sample.brief.title", "value": "@l10n:widget.lark.sample.brief.id"},
+        {"title": "@l10n:widget.lark.sample.venue.title", "value": "@l10n:widget.lark.sample.venue.id"},
+        {"title": "@l10n:widget.lark.sample.invites.title", "value": "@l10n:widget.lark.sample.invites.id"},
+        {"title": "@l10n:widget.lark.sample.guests.title", "value": "@l10n:widget.lark.sample.guests.id"}
+      ]
+    }
+  },
   "title": "@l10n:widget.lark.name",
   "accessibility": "@l10n:tile.lark.access",
   "target": "lark",
