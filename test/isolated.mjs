@@ -14,7 +14,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -118,9 +119,26 @@ try {
   const selected = async (kind, entry) => (await catalog()).bindings.find(row => row.kind === kind && row.entry === entry)
   const bind = async (kind, entry, options = {}, denied = false) =>
     change('bind', { binding: { area, installation, kind, entry, enabled: true, ...options } }, denied)
-  const loadPage = async (entry, kind) => {
-    const { id, version } = await selected(kind, entry)
-    const scope = { area, binding: id, version, presentationVersion: 4 }
+  const pageScope = ({ id, version }) => ({ area, binding: id, version, presentationVersion: 4 })
+  const placeWidget = async (entry, connector) => {
+    const snapshot = await catalog()
+    const matches = snapshot.bindings.filter(row => row.kind === 'widget' && row.entry === entry &&
+      row.connector === connector && row.area === area && row.installation === installation)
+    assert.equal(matches.length, 1)
+    const [widget] = matches
+    const request = planWidgetPlacement(snapshot, widget, randomUUID().toUpperCase())
+    if (request) {
+      assert.equal(await api('page', pageScope(widget), true), 403)
+      const receipt = await api('widgetLayout', request)
+      checkWidgetPlacement(await catalog(), request, receipt)
+      console.log(entry, 'verified hidden page denial and placement receipt')
+    }
+    return widget.id
+  }
+  const loadPage = async (entry, kind, expectedID) => {
+    const selectedPage = await selected(kind, entry)
+    if (kind === 'widget') assert.equal(selectedPage.id, expectedID)
+    const scope = pageScope(selectedPage)
     const { page } = await api('page', scope)
     const path = '../component/' + kind + 's/' + entry + '.json'
     const expected = JSON.parse(readFileSync(new URL(path, import.meta.url)))
@@ -163,8 +181,9 @@ try {
     assert.equal((await catalog()).bindings.filter(b => b.connector === connector.id && b.kind === 'view').length, 0)
     await bind('view', entry, { connector: connector.id })
     await bind('widget', entry, { connector: connector.id, configuration })
+    const widgetID = await placeWidget(entry, connector.id)
     const view = await loadPage(entry, 'view')
-    const widget = await loadPage(entry, 'widget')
+    const widget = await loadPage(entry, 'widget', widgetID)
     const search = await withoutAccount(view, 'search', { resource, query: '', page: '1' })
     const records = await withoutAccount(widget, 'records', configuration, true)
     const [enabled] = (await catalog()).installations
@@ -191,9 +210,9 @@ try {
       assert.equal(closed.locales[lang]['tile.' + entry + '.connection'], undefined)
     }
     live.delete(entry)
-    for (const remaining of live.keys()) {
+    for (const [remaining, sibling] of live) {
       await loadPage(remaining, 'view')
-      await loadPage(remaining, 'widget')
+      await loadPage(remaining, 'widget', sibling.widget.binding)
       console.log(remaining, 'still opens independently after removing', entry)
     }
   }
