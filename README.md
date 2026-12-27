@@ -29,7 +29,7 @@ To change a due date, choose the record and date field. Check the old value, the
 
 ## Requirements
 
-Use Aides 0.8.3 or later on both the workspace host and client with native service groups and an internet connection. Each region needs its own reviewed user OAuth application, administrator approval, tenant policy and suitable account. Plan limits and any fees depend on your organization. Aides does not subscribe you to a plan. This package has no live tenant approval or store listing.
+Use Aides 0.8.6 or later on both the workspace host and client with native service groups and an internet connection. Each region needs its own reviewed user OAuth application, administrator approval, tenant policy and suitable account. Plan limits and any fees depend on your organization. Aides does not subscribe you to a plan. This package has no live tenant approval or store listing.
 
 ## Permissions
 

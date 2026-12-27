@@ -8,7 +8,7 @@ const controls = nodes => nodes.flatMap(n => [n, ...controls(n.children ?? [])])
 
 for (const region of ['feishu', 'lark']) {
   const widget = read('widgets/' + region + '.json')
-  const { operations } = read('connector/' + region + '.json')
+  const { operations } = read('connectors/' + region + '.json')
   const records = operations.find(op => op.id === 'records')
   const samples = fixtures.filter(f => f.caller === 'widget' && f.connector === region)
   const accepted = samples.filter(f => f.operation === 'records' && f.expect === 'accept' && f.output)

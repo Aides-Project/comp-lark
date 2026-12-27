@@ -3,7 +3,7 @@
   "id": "lark",
   "name": "Lark",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find Feishu and Lark documents, append paragraphs and update follow-up records in Base.",
   "license": "MIT",
   "keywords": [
@@ -20,12 +20,12 @@
     {
       "id": "feishu",
       "name": "Feishu",
-      "entry": "connector/feishu.json"
+      "entry": "connectors/feishu.json"
     },
     {
       "id": "lark",
       "name": "Lark",
-      "entry": "connector/lark.json"
+      "entry": "connectors/lark.json"
     }
   ],
   "skills": [

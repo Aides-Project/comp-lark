@@ -11,7 +11,7 @@ const write = { append: 'update', create: 'create', update: 'update' }
 
 test('one installation with independent regional accounts', () => {
   assert.equal(manifest.id, 'lark')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.connectors.map(c => c.id), Object.keys(regions))
   assert.deepEqual(new Set(fixtures.map(f => f.connector)), new Set(Object.keys(regions)))
 })
@@ -22,7 +22,7 @@ for (const { id, entry } of manifest.connectors) {
   const cases = key => fixtures.filter(f => f.connector === id && f.operation === key)
 
   test(id + ' binds each action to the regional service, folder and caller', () => {
-    assert.equal(entry, 'connector/' + id + '.json')
+    assert.equal(entry, 'connectors/' + id + '.json')
     assert.deepEqual(Object.keys(connector).sort(), ['connections', 'operations', 'resources'])
     assert.deepEqual(connector.connections, [{ id, origin: 'https://open.' + regions[id] }])
     assert.deepEqual(connector.resources, [{ id: 'folder', type: 'resource' }])

@@ -19,7 +19,7 @@ for (const region of ['feishu', 'lark']) {
   const view = load('views/' + region + '.json')
   const controls = flatten(view.layout)
   const results = controls.filter(node => node.type === 'result')
-  const { operations } = load('connector/' + region + '.json')
+  const { operations } = load('connectors/' + region + '.json')
   const accepted = fixtures.filter(f => f.connector === region && f.caller === 'view' &&
     f.expect === 'accept' && f.output)
   const action = id => view.actions.find(item => item.id === id)
